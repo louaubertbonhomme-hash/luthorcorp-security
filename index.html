@@ -4,61 +4,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LuthorCorp Security</title>
+<title>LuthorCorp Security V3</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
-    background: #07110d;
-    color: #b9e8c8;
-    font: 16px monospace;
+    background: #08130f;
+    color: #bce3ce;
+    font-family: "Courier New", monospace;
 }
 
 main {
-    max-width: 1000px;
+    max-width: 1100px;
     margin: auto;
     padding: 25px;
 }
 
-header {
-    border-bottom: 1px solid #42634d;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-}
-
 h1 {
-    letter-spacing: 4px;
-    font-size: clamp(20px, 4vw, 36px);
+    color: #91e8b6;
+    letter-spacing: 6px;
+    font-size: 36px;
 }
 
-small {
-    color: #8bab96;
+h2 {
+    color: #91e8b6;
+}
+
+.panel {
+    background: #111f19;
+    border: 1px solid #456653;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.timer {
+    text-align: center;
 }
 
 #clock {
-    font-size: 38px;
-    color: #a6f6b9;
+    font-size: 76px;
+    font-weight: bold;
+    color: #91e8b6;
+    margin: 15px;
+}
+
+.warning {
+    color: #ff7777;
 }
 
 form {
     display: flex;
-    gap: 8px;
-    margin: 24px 0;
+    gap: 10px;
 }
 
 input, textarea, button {
+    background: #08130f;
+    color: #bce3ce;
+    border: 1px solid #638e74;
+    padding: 14px;
     font: inherit;
-    color: inherit;
-    background: #14291e;
-    border: 1px solid #527b60;
-    padding: 12px;
-    border-radius: 4px;
 }
 
 input, textarea {
@@ -67,114 +73,111 @@ input, textarea {
 }
 
 button {
+    background: #244b35;
     cursor: pointer;
 }
 
 button:hover {
-    background: #315c40;
+    background: #396e4d;
+}
+
+#status {
+    min-height: 24px;
+    margin-top: 15px;
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 14px;
-}
-
-.tile {
-    min-height: 145px;
-    border: 1px solid #42634d;
-    background: linear-gradient(135deg, #14251c, #0b1710);
-    padding: 18px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    grid-template-columns: repeat(4, 1fr);
     gap: 15px;
 }
 
-.tile b {
-    font-size: 14px;
-    letter-spacing: 1px;
+.tile {
+    min-height: 160px;
+    border: 1px solid #456653;
+    background: #14251c;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 15px;
+    gap: 20px;
 }
 
-.tile span {
-    font-size: 20px;
+.question {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.answer {
+    font-size: 21px;
     overflow-wrap: anywhere;
 }
 
-.open {
-    border-color: #9df4ac;
-    background: #21442b;
-    box-shadow: 0 0 15px #326844;
+.unlocked {
+    background: #214d32;
+    border-color: #9af9b8;
+    box-shadow: 0 0 16px #326f46;
 }
 
 .reveal {
-    animation: gift 0.8s ease-out;
+    animation: reveal 1s ease;
 }
 
-@keyframes gift {
+@keyframes reveal {
     0% {
-        transform: scale(0.8);
-        filter: brightness(3);
+        transform: scale(0.7) rotateY(90deg);
+        filter: brightness(4);
     }
     65% {
-        transform: scale(1.05);
+        transform: scale(1.08);
     }
     100% {
         transform: scale(1);
+        filter: brightness(1);
     }
 }
 
-section {
-    border: 1px solid #42634d;
-    padding: 18px;
-    margin: 20px 0;
-}
-
-#status {
-    min-height: 35px;
-    color: #e5ca83;
-}
-
-img, video {
-    max-width: 100%;
-    max-height: 520px;
+video, img {
     display: block;
-    margin: 12px auto;
+    max-width: 100%;
+    max-height: 500px;
+    margin: 15px auto;
 }
 
 label {
     display: block;
-    margin: 10px 0;
-}
-
-fieldset {
-    border: 1px solid #42634d;
     margin: 12px 0;
 }
 
-textarea {
-    min-height: 75px;
+fieldset {
+    border: 1px solid #456653;
+    margin: 15px 0;
+}
+
+#victory {
+    text-align: center;
+    color: #91e8b6;
+    font-size: 24px;
 }
 
 [hidden] {
     display: none !important;
 }
 
-.danger {
-    color: #ff8585 !important;
-}
+@media(max-width: 700px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 
-.win {
-    color: #a6f6b9;
-    font-size: 25px;
-    text-align: center;
-}
+    h1 {
+        font-size: 25px;
+    }
 
-footer {
-    margin-top: 30px;
-    color: #71927c;
-    font-size: 12px;
+    #clock {
+        font-size: 55px;
+    }
 }
 </style>
 </head>
@@ -182,56 +185,124 @@ footer {
 <body>
 <main>
 
-<header>
-    <div>
-        <h1>LUTHORCORP</h1>
-        <small>SECURITY DATABASE // 2004</small>
-    </div>
+<h1>LUTHORCORP</h1>
+<p>SECURITY DATABASE — 2004 — VERSION 3</p>
+
+<div class="panel timer">
+    TEMPS RESTANT AVANT VERROUILLAGE
+
     <div id="clock">45:00</div>
-</header>
 
-<form id="search">
-    <input id="query"
-           autocomplete="off"
-           placeholder="Mot secret, caméra ou phrase finale"
-           aria-label="Recherche">
-    <button>OK</button>
-</form>
+    <p class="warning">
+        Votre connexion a été détectée.
+        Le protocole de sécurité est activé.
+    </p>
+</div>
 
-<div id="status" role="status"></div>
+<div class="panel">
 
-<h2>TABLEAU D'ENQUÊTE <small id="count"></small></h2>
-
-<div class="grid" id="tiles"></div>
-
-<section id="camera" hidden></section>
-
-<section id="victory" hidden class="win"></section>
-
-<section id="admin" hidden>
-    <h2>MODE ÉDITION</h2>
+    <h2>TERMINAL D'ACCÈS</h2>
 
     <p>
-        Modifiez les informations de l'enquête.
-        Exportez ensuite le fichier HTML pour publier
-        vos modifications sur GitHub.
+        Saisissez un mot secret, une référence
+        de caméra ou votre conclusion finale.
     </p>
 
-    <div id="edit"></div>
+    <form id="search">
+        <input id="query"
+               placeholder="Saisir un mot ou un code..."
+               autocomplete="off">
+        <button type="submit">OK</button>
+    </form>
+
+    <div id="status"></div>
+
+    <small>
+        ATTENTION : toute réponse incorrecte
+        entraîne une pénalité de 60 secondes.
+    </small>
+
+</div>
+
+<div class="panel">
+
+    <h2>DOSSIER D'ENQUÊTE</h2>
+
+    <p id="progress">0 / 8 informations découvertes</p>
+
+    <div class="grid" id="tiles">
+
+        <div class="tile">
+            <div class="question">QUI ?</div>
+            <div class="answer">🔒</div>
+        </div>
+
+        <div class="tile">
+            <div class="question">QUAND ?</div>
+            <div class="answer">🔒</div>
+        </div>
+
+        <div class="tile">
+            <div class="question">POURQUOI ?</div>
+            <div class="answer">🔒</div>
+        </div>
+
+        <div class="tile">
+            <div class="question">QUE LUI EST-IL ARRIVÉ ?</div>
+            <div class="answer">🔒</div>
+        </div>
+
+        <div class="tile">
+            <div class="question">EN QUOI ?</div>
+            <div class="answer">🔒</div>
+        </div>
+
+        <div class="tile">
+            <div class="question">QUELLE SUBSTANCE ?</div>
+            <div class="answer">🔒</div>
+        </div>
+
+        <div class="tile">
+            <div class="question">POUR FAIRE QUOI ?</div>
+            <div class="answer">🔒</div>
+        </div>
+
+        <div class="tile">
+            <div class="question">PAR QUI ?</div>
+            <div class="answer">🔒</div>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="panel" id="camera" hidden></div>
+
+<div class="panel" id="victory" hidden></div>
+
+<div class="panel" id="admin" hidden>
+
+    <h2>ADMINISTRATION LUTHORCORP</h2>
+
+    <div id="editor"></div>
 
     <button id="save">Enregistrer</button>
-    <button id="reset">Nouvelle partie — 45 min</button>
-    <button id="export">Exporter index.html</button>
-    <button id="close">Fermer</button>
-</section>
 
-<footer>
-    ACCÈS CONFIDENTIEL • LUTHORCORP SECURITY
-</footer>
+    <button id="reset">Nouvelle partie — 45 min</button>
+
+    <button id="export">Exporter index.html</button>
+
+    <button id="close">Fermer</button>
+
+</div>
+
+<p>
+    LUTHORCORP — DOCUMENT CONFIDENTIEL
+</p>
 
 </main>
 
-<script id="defaults" type="application/json">
+<script id="configuration" type="application/json">
 {
     "clues": [
         ["QUI ?", "MAISON", "Jason"],
@@ -239,35 +310,33 @@ footer {
         ["POURQUOI ?", "ACCIDENT", "Une contamination accidentelle"],
         ["QUE LUI EST-IL ARRIVÉ ?", "NUIT", "Est devenu"],
         ["EN QUOI ?", "FOOTBALL", "Un monstre"],
-        ["QUELLE SUBSTANCE ?", "EXPÉRIENCE", "Le sérum"],
-        ["POUR FAIRE QUOI ?", "GUÉRISON", "Lutter contre le cancer"],
+        ["QUELLE SUBSTANCE ?", "EXPERIENCE", "Le sérum"],
+        ["POUR FAIRE QUOI ?", "GUERISON", "Lutter contre le cancer"],
         ["PAR QUI ?", "ENTREPRISE", "LuthorCorp"]
     ],
 
     "phrase": "Jason est devenu un monstre à cause du sérum contre le cancer de LuthorCorp",
 
-    "message": "MISSION ACCOMPLIE — Antidote débloqué ! Retrouvez le coffre dans le garage.",
+    "victory": "MISSION ACCOMPLIE ! L'antidote est débloqué. Retrouvez le coffre dans le garage.",
 
     "cameras": {
         "109": {
             "title": "Appartement de Jason",
             "video": "",
             "photos": "",
-            "text": "Jason quitte son appartement vers 2 h du matin."
+            "description": "Jason quitte son appartement à 2 heures du matin."
         },
-
         "3004": {
             "title": "Laboratoire",
             "video": "",
             "photos": "",
-            "text": "Jason est aperçu au laboratoire vers 3 h du matin."
+            "description": "Jason est aperçu dans le laboratoire."
         },
-
         "467": {
             "title": "Bureau du coach",
             "video": "",
             "photos": "",
-            "text": "Une créature a saccagé le bureau."
+            "description": "Une créature a saccagé le bureau."
         }
     }
 }
@@ -275,494 +344,565 @@ footer {
 
 <script>
 
-const $ = id => document.getElementById(id);
+(function () {
 
-const CK = "lc_new_config_v1";
-const SK = "lc_new_game_v1";
-
-function read(k, d) {
-    try {
-        return JSON.parse(localStorage.getItem(k)) || d;
-    } catch {
-        return d;
-    }
-}
-
-let cfg = read(
-    CK,
-    JSON.parse($("defaults").textContent)
-);
-
-let game = read(SK, {
-    end: Date.now() + 2700000,
-    found: [],
-    won: false,
-    left: 0
-});
-
-function persist() {
-    localStorage.setItem(SK, JSON.stringify(game));
-}
-
-persist();
-
-const norm = s => s
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-
-
-// CHRONOMÈTRE
-
-function remaining() {
-    return game.won
-        ? game.left
-        : Math.max(0, game.end - Date.now());
-}
-
-function tick() {
-
-    let s = Math.ceil(remaining() / 1000);
-
-    $("clock").textContent =
-        String(Math.floor(s / 60)).padStart(2, "0")
-        + ":" +
-        String(s % 60).padStart(2, "0");
-
-    $("clock").classList.toggle("danger", s < 60);
-
-    if (!s && !game.won) {
-        $("status").textContent =
-            "TEMPS ÉCOULÉ — ACCÈS VERROUILLÉ";
-    }
-}
-
-setInterval(tick, 250);
-
-
-// TABLEAU D'ENQUÊTE
-
-function render(newIndex = -1) {
-
-    $("tiles").replaceChildren();
-
-    cfg.clues.forEach((a, i) => {
-
-        let t = document.createElement("div");
-
-        let open = game.found.includes(i);
-
-        t.className =
-            "tile" +
-            (open ? " open" : "") +
-            (i === newIndex ? " reveal" : "");
-
-        let b = document.createElement("b");
-        let s = document.createElement("span");
-
-        b.textContent = a[0];
-
-        s.textContent = open ? a[2] : "🔒";
-
-        t.append(b, s);
-
-        $("tiles").append(t);
-
-    });
-
-    $("count").textContent =
-        game.found.length + "/" + cfg.clues.length;
-
-    $("victory").hidden = !game.won;
-
-    $("victory").textContent =
-        game.won ? cfg.message : "";
-
-    tick();
-}
-
-function say(s) {
-    $("status").textContent = s;
-}
-
-
-// CAMÉRAS DE SURVEILLANCE
-
-function camera(k) {
-
-    let a = cfg.cameras[k];
-
-    let p = $("camera");
-
-    p.replaceChildren();
-
-    p.hidden = false;
-
-    let h = document.createElement("h2");
-
-    h.textContent = "CAM " + k + " — " + a.title;
-
-    p.append(h);
-
-    if (a.video) {
-
-        let v = document.createElement("video");
-
-        v.src = a.video;
-
-        v.controls = true;
-
-        p.append(v);
+    function $(id) {
+        return document.getElementById(id);
     }
 
-    a.photos
-        .split("\n")
-        .map(s => s.trim())
-        .filter(Boolean)
-        .forEach(s => {
+    var embedded = JSON.parse(
+        $("configuration").textContent
+    );
 
-            let im = document.createElement("img");
+    var signature = JSON.stringify(embedded);
 
-            im.src = s;
+    var configKey = "luthorcorp_v3_config_" + signature.length;
+    var gameKey = "luthorcorp_v3_game";
 
-            im.alt = "Archive CAM " + k;
-
-            p.append(im);
-        });
-
-    let t = document.createElement("p");
-
-    t.textContent = a.text;
-
-    p.append(t);
-
-    let b = document.createElement("button");
-
-    b.textContent = "Fermer la caméra";
-
-    b.onclick = () => p.hidden = true;
-
-    p.append(b);
-
-    p.scrollIntoView({ behavior: "smooth" });
-}
-
-
-// BARRE DE RECHERCHE
-
-$("search").onsubmit = e => {
-
-    e.preventDefault();
-
-    let k = norm($("query").value);
-
-    $("query").value = "";
-
-    if (!k) return;
-
-
-    // MODE ÉDITION
-
-    if (k === "1014") {
-        edit();
-        return;
+    function load(key) {
+        try {
+            return JSON.parse(localStorage.getItem(key));
+        } catch (e) {
+            return null;
+        }
     }
 
+    function store(key, value) {
+        try {
+            localStorage.setItem(
+                key,
+                JSON.stringify(value)
+            );
+        } catch (e) {}
+    }
 
-    // BONUS DE 10 MINUTES
+    var saved = load(configKey);
 
-    if (k === "12") {
+    var config = saved && saved.signature === signature
+        ? saved.config
+        : embedded;
 
-        if (!game.won) {
+    function freshGame() {
+        return {
+            end: Date.now() + 45 * 60 * 1000,
+            found: [],
+            won: false,
+            frozen: 0
+        };
+    }
 
-            game.end =
-                Math.max(Date.now(), game.end) + 600000;
+    var game = load(gameKey);
 
-            persist();
+    if (
+        !game ||
+        !Array.isArray(game.found) ||
+        typeof game.end !== "number"
+    ) {
+        game = freshGame();
+    }
 
-            tick();
+    function saveGame() {
+        store(gameKey, game);
+    }
 
-            say("BONUS : +10 MINUTES");
+    saveGame();
+
+    function normalize(value) {
+        return String(value)
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, " ")
+            .trim();
+    }
+
+    function message(text, error) {
+        $("status").textContent = text;
+
+        $("status").style.color =
+            error ? "#ff7777" : "#91e8b6";
+    }
+
+    function remaining() {
+        if (game.won) {
+            return game.frozen;
         }
 
-        return;
+        return Math.max(
+            0,
+            game.end - Date.now()
+        );
     }
 
+    function tick() {
 
-    // VERROUILLAGE
+        var seconds = Math.ceil(remaining() / 1000);
 
-    if (game.won || remaining() <= 0) return;
+        var minutes = Math.floor(seconds / 60);
 
+        var rest = seconds % 60;
 
-    // PHRASE FINALE
+        $("clock").textContent =
+            (minutes < 10 ? "0" : "") + minutes +
+            ":" +
+            (rest < 10 ? "0" : "") + rest;
 
-    if (k === norm(cfg.phrase)) {
+        $("clock").style.color =
+            seconds < 60 ? "#ff7777" : "#91e8b6";
 
-        if (game.found.length !== cfg.clues.length) {
-
-            say(
-                "Phrase correcte, mais toutes les cases doivent être révélées."
+        if (seconds === 0 && !game.won) {
+            message(
+                "TEMPS ÉCOULÉ — ACCÈS VERROUILLÉ",
+                true
             );
+        }
+    }
+
+    function render(revealedIndex) {
+
+        var grid = $("tiles");
+
+        grid.innerHTML = "";
+
+        config.clues.forEach(function (clue, index) {
+
+            var tile = document.createElement("div");
+
+            tile.className = "tile";
+
+            var found = game.found.indexOf(index) !== -1;
+
+            if (found) {
+                tile.className += " unlocked";
+            }
+
+            if (index === revealedIndex) {
+                tile.className += " reveal";
+            }
+
+            var question = document.createElement("div");
+
+            question.className = "question";
+
+            question.textContent = clue[0];
+
+            var answer = document.createElement("div");
+
+            answer.className = "answer";
+
+            answer.textContent = found
+                ? clue[2]
+                : "🔒";
+
+            tile.appendChild(question);
+            tile.appendChild(answer);
+
+            grid.appendChild(tile);
+
+        });
+
+        $("progress").textContent =
+            game.found.length +
+            " / " +
+            config.clues.length +
+            " informations découvertes";
+
+        $("victory").hidden = !game.won;
+
+        $("victory").textContent = game.won
+            ? config.victory
+            : "";
+
+        tick();
+    }
+
+    function openCamera(code) {
+
+        var data = config.cameras[code];
+
+        var panel = $("camera");
+
+        panel.innerHTML = "";
+
+        panel.hidden = false;
+
+        var title = document.createElement("h2");
+
+        title.textContent =
+            "CAMÉRA " + code + " — " + data.title;
+
+        panel.appendChild(title);
+
+        if (data.video) {
+
+            var video = document.createElement("video");
+
+            video.src = data.video;
+
+            video.controls = true;
+
+            panel.appendChild(video);
+        }
+
+        String(data.photos || "")
+            .split("\n")
+            .forEach(function (url) {
+
+                if (!url.trim()) return;
+
+                var img = document.createElement("img");
+
+                img.src = url.trim();
+
+                panel.appendChild(img);
+            });
+
+        var description = document.createElement("p");
+
+        description.textContent = data.description;
+
+        panel.appendChild(description);
+
+        var close = document.createElement("button");
+
+        close.textContent = "Fermer la caméra";
+
+        close.onclick = function () {
+
+            panel.hidden = true;
+
+            var videos = panel.querySelectorAll("video");
+
+            for (var i = 0; i < videos.length; i++) {
+                videos[i].pause();
+            }
+        };
+
+        panel.appendChild(close);
+
+        panel.scrollIntoView();
+    }
+
+    $("search").onsubmit = function (event) {
+
+        event.preventDefault();
+
+        var code = normalize($("query").value);
+
+        $("query").value = "";
+
+        if (!code) return;
+
+        if (code === "1014") {
+
+            openEditor();
 
             return;
         }
 
-        game.left = remaining();
+        if (code === "12") {
 
-        game.won = true;
+            if (!game.won) {
 
-        persist();
+                game.end =
+                    Math.max(Date.now(), game.end)
+                    + 600000;
+
+                saveGame();
+
+                tick();
+
+                message("BONUS : +10 MINUTES");
+            }
+
+            return;
+        }
+
+        if (game.won || remaining() <= 0) {
+
+            return;
+        }
+
+        if (code === normalize(config.phrase)) {
+
+            if (
+                game.found.length !== config.clues.length
+            ) {
+
+                message(
+                    "Conclusion correcte. Découvrez encore les informations manquantes."
+                );
+
+                return;
+            }
+
+            game.frozen = remaining();
+
+            game.won = true;
+
+            saveGame();
+
+            render();
+
+            message("ANTIDOTE DÉBLOQUÉ");
+
+            $("victory").scrollIntoView();
+
+            return;
+        }
+
+        if (
+            Object.prototype.hasOwnProperty.call(
+                config.cameras,
+                code
+            )
+        ) {
+
+            openCamera(code);
+
+            message("ARCHIVE OUVERTE");
+
+            return;
+        }
+
+        for (var i = 0; i < config.clues.length; i++) {
+
+            if (
+                normalize(config.clues[i][1]) === code
+            ) {
+
+                if (game.found.indexOf(i) === -1) {
+
+                    game.found.push(i);
+
+                    saveGame();
+
+                    render(i);
+
+                    message(
+                        "INFORMATION DÉCLASSIFIÉE : " +
+                        config.clues[i][0]
+                    );
+
+                } else {
+
+                    message("INFORMATION DÉJÀ DÉCOUVERTE");
+                }
+
+                return;
+            }
+        }
+
+        game.end -= 60000;
+
+        saveGame();
+
+        tick();
+
+        message(
+            "CODE INCORRECT — PÉNALITÉ : 1 MINUTE",
+            true
+        );
+    };
+
+    var fields = {};
+
+    function field(parent, label, value, multiline) {
+
+        var wrapper = document.createElement("label");
+
+        wrapper.textContent = label;
+
+        var input = document.createElement(
+            multiline ? "textarea" : "input"
+        );
+
+        input.value = value || "";
+
+        wrapper.appendChild(input);
+
+        parent.appendChild(wrapper);
+
+        return input;
+    }
+
+    function openEditor() {
+
+        var editor = $("editor");
+
+        editor.innerHTML = "";
+
+        fields = {
+            clues: [],
+            cameras: {}
+        };
+
+        config.clues.forEach(function (clue) {
+
+            var box = document.createElement("fieldset");
+
+            editor.appendChild(box);
+
+            fields.clues.push([
+                field(box, "Question", clue[0]),
+                field(box, "Mot secret", clue[1]),
+                field(box, "Réponse dévoilée", clue[2])
+            ]);
+        });
+
+        fields.phrase = field(
+            editor,
+            "Phrase finale",
+            config.phrase,
+            true
+        );
+
+        fields.victory = field(
+            editor,
+            "Message de victoire",
+            config.victory,
+            true
+        );
+
+        Object.keys(config.cameras).forEach(function (code) {
+
+            var data = config.cameras[code];
+
+            var box = document.createElement("fieldset");
+
+            var legend = document.createElement("legend");
+
+            legend.textContent = "CAMÉRA " + code;
+
+            box.appendChild(legend);
+
+            editor.appendChild(box);
+
+            fields.cameras[code] = {
+
+                title: field(
+                    box, "Titre", data.title
+                ),
+
+                video: field(
+                    box, "Lien vidéo MP4", data.video
+                ),
+
+                photos: field(
+                    box,
+                    "Liens photos, un par ligne",
+                    data.photos,
+                    true
+                ),
+
+                description: field(
+                    box,
+                    "Description",
+                    data.description,
+                    true
+                )
+            };
+        });
+
+        $("admin").hidden = false;
+
+        $("admin").scrollIntoView();
+    }
+
+    function saveConfig() {
+
+        var clues = fields.clues.map(function (row) {
+
+            return row.map(function (input) {
+
+                return input.value.trim();
+            });
+        });
+
+        var reserved = [
+            "12", "1014", "109", "3004", "467"
+        ];
+
+        var keys = [];
+
+        for (var i = 0; i < clues.length; i++) {
+
+            var key = normalize(clues[i][1]);
+
+            if (
+                !clues[i][0] ||
+                !key ||
+                !clues[i][2] ||
+                reserved.indexOf(key) !== -1 ||
+                keys.indexOf(key) !== -1
+            ) {
+
+                alert(
+                    "Vérifie les questions, réponses et mots secrets. Les codes doivent être différents."
+                );
+
+                return false;
+            }
+
+            keys.push(key);
+        }
+
+        var finalKey = normalize(fields.phrase.value);
+
+        if (
+            !finalKey ||
+            keys.indexOf(finalKey) !== -1 ||
+            reserved.indexOf(finalKey) !== -1
+        ) {
+
+            alert("Vérifie la phrase finale.");
+
+            return false;
+        }
+
+        config.clues = clues;
+
+        config.phrase = fields.phrase.value;
+
+        config.victory = fields.victory.value;
+
+        Object.keys(fields.cameras).forEach(function (code) {
+
+            Object.keys(fields.cameras[code])
+                .forEach(function (key) {
+
+                    config.cameras[code][key] =
+                        fields.cameras[code][key].value;
+                });
+        });
+
+        store(configKey, {
+            signature: signature,
+            config: config
+        });
 
         render();
 
-        say("ACCÈS AUTORISÉ — ANTIDOTE DÉBLOQUÉ");
+        message("MODIFICATIONS ENREGISTRÉES");
 
-        return;
+        return true;
     }
 
+    $("save").onclick = saveConfig;
 
-    // ACCÈS AUX CAMÉRAS
+    $("reset").onclick = function () {
 
-    if (Object.hasOwn(cfg.cameras, k)) {
-
-        camera(k);
-
-        say("ARCHIVE OUVERTE");
-
-        return;
-    }
-
-
-    // RÉVÉLATION DES MOTS SECRETS
-
-    let i = cfg.clues.findIndex(
-        a => norm(a[1]) === k
-    );
-
-    if (i >= 0) {
-
-        if (!game.found.includes(i)) {
-
-            game.found.push(i);
-
-            persist();
-
-            render(i);
-
-            say("INFORMATION DÉCLASSIFIÉE");
-
-        } else {
-
-            say("INFORMATION DÉJÀ DÉCLASSIFIÉE");
+        if (!confirm("Recommencer la partie ?")) {
+            return;
         }
 
-        return;
-    }
+        if (!saveConfig()) return;
 
+        game = freshGame();
 
-    // MAUVAISE RÉPONSE
+        saveGame();
 
-    game.end -= 60000;
-
-    persist();
-
-    tick();
-
-    say("MOT INCORRECT — 1 MINUTE PERDUE");
-};
-
-
-// MODE ÉDITION
-
-function field(parent, label, value, multi = false) {
-
-    let l = document.createElement("label");
-
-    l.textContent = label;
-
-    let i = document.createElement(
-        multi ? "textarea" : "input"
-    );
-
-    i.value = value;
-
-    l.append(i);
-
-    parent.append(l);
-
-    return i;
-}
-
-let refs;
-
-function edit() {
-
-    let p = $("edit");
-
-    p.replaceChildren();
-
-    refs = {
-        clues: [],
-        cameras: {}
-    };
-
-    cfg.clues.forEach(a => {
-
-        let f = document.createElement("fieldset");
-
-        p.append(f);
-
-        refs.clues.push(
-
-            a.map((v, i) => field(
-                f,
-                ["Question", "Mot secret", "Réponse"][i],
-                v
-            ))
-
-        );
-    });
-
-    refs.phrase = field(
-        p,
-        "Phrase finale",
-        cfg.phrase,
-        true
-    );
-
-    refs.message = field(
-        p,
-        "Message de victoire",
-        cfg.message,
-        true
-    );
-
-    Object.entries(cfg.cameras).forEach(([k, a]) => {
-
-        let f = document.createElement("fieldset");
-
-        let l = document.createElement("legend");
-
-        l.textContent = "CAM " + k;
-
-        f.append(l);
-
-        p.append(f);
-
-        refs.cameras[k] = {};
-
-        Object.entries(a).forEach(([key, v]) => {
-
-            refs.cameras[k][key] = field(
-
-                f,
-
-                ({
-                    title: "Titre",
-                    video: "Lien vidéo MP4",
-                    photos: "Liens photos (un par ligne)",
-                    text: "Description"
-                })[key],
-
-                v,
-
-                key === "photos" || key === "text"
-            );
-        });
-    });
-
-    $("admin").hidden = false;
-
-    $("admin").scrollIntoView({
-        behavior: "smooth"
-    });
-}
-
-
-// ENREGISTRER LES MODIFICATIONS
-
-function save() {
-
-    let clues = refs.clues.map(
-        a => a.map(i => i.value.trim())
-    );
-
-    let keys = clues.map(a => norm(a[1]));
-
-    let reserved = [
-        "12", "1014", "109", "3004", "467"
-    ];
-
-    if (
-        clues.some(a => a.some(v => !v)) ||
-        keys.some(k => !k || reserved.includes(k)) ||
-        new Set(keys).size !== keys.length ||
-        !norm(refs.phrase.value) ||
-        keys.includes(norm(refs.phrase.value)) ||
-        reserved.includes(norm(refs.phrase.value))
-    ) {
-
-        alert(
-            "Vérifie les champs : les mots secrets doivent être différents."
-        );
-
-        return false;
-    }
-
-    cfg = {
-
-        clues,
-
-        phrase: refs.phrase.value,
-
-        message: refs.message.value,
-
-        cameras: Object.fromEntries(
-
-            Object.entries(refs.cameras).map(([k, a]) => [
-
-                k,
-
-                Object.fromEntries(
-                    Object.entries(a).map(([key, i]) => [
-                        key,
-                        i.value
-                    ])
-                )
-            ])
-        )
-    };
-
-    localStorage.setItem(CK, JSON.stringify(cfg));
-
-    render();
-
-    say("MODIFICATIONS ENREGISTRÉES");
-
-    return true;
-}
-
-$("save").onclick = save;
-
-
-// RÉINITIALISER LA PARTIE
-
-$("reset").onclick = () => {
-
-    if (confirm(
-        "Recommencer la partie ? Les réglages seront conservés."
-    )) {
-
-        game = {
-            end: Date.now() + 2700000,
-            found: [],
-            won: false,
-            left: 0
-        };
-
-        persist();
+        $("camera").innerHTML = "";
 
         $("camera").hidden = true;
 
@@ -770,73 +910,102 @@ $("reset").onclick = () => {
 
         render();
 
-        say("NOUVELLE PARTIE — 45 MINUTES");
-    }
-};
+        message("NOUVELLE PARTIE — 45 MINUTES");
 
+        window.scrollTo(0, 0);
+    };
 
-// FERMER LE MODE ÉDITION
+    $("close").onclick = function () {
 
-$("close").onclick = () => {
+        $("admin").hidden = true;
+    };
 
-    $("admin").hidden = true;
-};
+    $("export").onclick = function () {
 
+        if (!saveConfig()) return;
 
-// EXPORTER LE SITE MODIFIÉ
+        var root = document.documentElement.cloneNode(true);
 
-$("export").onclick = () => {
+        root.querySelector("#configuration").textContent =
+            JSON.stringify(config).replace(/</g, "\\u003c");
 
-    if (!save()) return;
+        ["editor", "camera", "victory", "status"].forEach(
+            function (id) {
+                root.querySelector("#" + id).innerHTML = "";
+            }
+        );
 
-    let root = document.documentElement.cloneNode(true);
+        ["admin", "camera", "victory"].forEach(
+            function (id) {
+                root.querySelector("#" + id)
+                    .setAttribute("hidden", "");
+            }
+        );
 
-    root.querySelector("#defaults").textContent =
-        JSON.stringify(cfg).replace(/</g, "\\u003c");
+        root.querySelector("#clock").textContent = "45:00";
 
-    for (let id of [
-        "edit",
-        "tiles",
-        "camera",
-        "victory",
-        "status"
-    ]) {
+        root.querySelector("#progress").textContent =
+            "0 / 8 informations découvertes";
 
-        root.querySelector("#" + id).replaceChildren();
-    }
+        var tiles = root.querySelector("#tiles");
 
-    for (let id of [
-        "admin",
-        "camera",
-        "victory"
-    ]) {
+        tiles.innerHTML = "";
 
-        root.querySelector("#" + id).hidden = true;
-    }
+        config.clues.forEach(function (clue) {
 
-    root.querySelector("#query").removeAttribute("value");
+            var tile = document.createElement("div");
 
-    let a = document.createElement("a");
+            tile.className = "tile";
 
-    a.href = URL.createObjectURL(
+            var q = document.createElement("div");
 
-        new Blob(
-            ["<!DOCTYPE html>" + root.outerHTML],
-            { type: "text/html" }
-        )
-    );
+            q.className = "question";
 
-    a.download = "index.html";
+            q.textContent = clue[0];
 
-    a.click();
+            var a = document.createElement("div");
 
-    setTimeout(
-        () => URL.revokeObjectURL(a.href),
-        1000
-    );
-};
+            a.className = "answer";
 
-render();
+            a.textContent = "🔒";
+
+            tile.appendChild(q);
+            tile.appendChild(a);
+
+            tiles.appendChild(tile);
+        });
+
+        var file = new Blob(
+            ["<!DOCTYPE html>\n" + root.outerHTML],
+            { type: "text/html;charset=utf-8" }
+        );
+
+        var url = URL.createObjectURL(file);
+
+        var link = document.createElement("a");
+
+        link.href = url;
+
+        link.download = "index.html";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(function () {
+
+            URL.revokeObjectURL(url);
+
+        }, 1000);
+    };
+
+    render();
+
+    setInterval(tick, 250);
+
+})();
 
 </script>
 
