@@ -4,882 +4,841 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LuthorCorp — Base confidentielle</title>
+<title>LuthorCorp Security</title>
 
 <style>
-:root {
-  --fond:#07100e;
-  --panneau:#101d19;
-  --vert:#8ae6ad;
-  --bord:#355a49;
-  --rouge:#ff7777;
+* {
+    box-sizing: border-box;
 }
-
-* { box-sizing:border-box; }
 
 body {
-  margin:0;
-  background:var(--fond);
-  color:#d5e8da;
-  font:16px "Courier New",monospace;
-}
-
-header {
-  border-bottom:2px solid var(--bord);
-  padding:20px;
-  text-align:center;
-}
-
-.logo {
-  font-size:clamp(25px,6vw,43px);
-  font-weight:bold;
-  letter-spacing:3px;
-  color:var(--vert);
-}
-
-.sous {
-  font-size:12px;
-  letter-spacing:2px;
-  margin-top:10px;
+    margin: 0;
+    background: #07110d;
+    color: #b9e8c8;
+    font: 16px monospace;
 }
 
 main {
-  max-width:950px;
-  margin:auto;
-  padding:20px;
+    max-width: 1000px;
+    margin: auto;
+    padding: 25px;
 }
 
-h1,h2 { color:var(--vert); }
-h1 { font-size:22px; }
-p { line-height:1.6; }
-
-.panel {
-  background:var(--panneau);
-  border:1px solid var(--bord);
-  padding:20px;
-  margin:20px 0;
+header {
+    border-bottom: 1px solid #42634d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
 }
 
-.timer {
-  font-size:clamp(42px,10vw,80px);
-  color:var(--vert);
-  text-align:center;
-  font-weight:bold;
+h1 {
+    letter-spacing: 4px;
+    font-size: clamp(20px, 4vw, 36px);
 }
 
-.center { text-align:center; }
-.danger { color:var(--rouge); }
-.small { font-size:12px;color:#a8bdb0; }
-
-input,textarea,button,select {
-  font:inherit;
-  border-radius:0;
+small {
+    color: #8bab96;
 }
 
-input,textarea,select {
-  background:#07100e;
-  color:white;
-  border:1px solid var(--bord);
-  padding:13px;
-  width:100%;
+#clock {
+    font-size: 38px;
+    color: #a6f6b9;
 }
 
-textarea {
-  min-height:110px;
-  resize:vertical;
+form {
+    display: flex;
+    gap: 8px;
+    margin: 24px 0;
+}
+
+input, textarea, button {
+    font: inherit;
+    color: inherit;
+    background: #14291e;
+    border: 1px solid #527b60;
+    padding: 12px;
+    border-radius: 4px;
+}
+
+input, textarea {
+    width: 100%;
+    min-width: 0;
 }
 
 button {
-  background:#244a35;
-  color:white;
-  border:1px solid var(--vert);
-  padding:12px 18px;
-  cursor:pointer;
+    cursor: pointer;
 }
 
-button:hover { background:#376c4c; }
-button:disabled { opacity:.4;cursor:not-allowed; }
-
-.entry {
-  display:flex;
-  gap:10px;
-}
-
-.entry input { flex:1;min-width:0; }
-
-#message {
-  min-height:24px;
-  margin-top:12px;
-}
-
-.hidden { display:none!important; }
-.back { margin-bottom:15px; }
-
-.media {
-  width:100%;
-  max-height:450px;
-  background:black;
-  margin:12px 0;
-  object-fit:contain;
-}
-
-.doc {
-  border:1px solid var(--bord);
-  padding:15px;
-  margin:15px 0;
-}
-
-label {
-  display:block;
-  margin:14px 0 5px;
-  color:var(--vert);
+button:hover {
+    background: #315c40;
 }
 
 .grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
 }
 
-@media(max-width:650px) {
-  .grid { grid-template-columns:1fr; }
+.tile {
+    min-height: 145px;
+    border: 1px solid #42634d;
+    background: linear-gradient(135deg, #14251c, #0b1710);
+    padding: 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+}
+
+.tile b {
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.tile span {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.open {
+    border-color: #9df4ac;
+    background: #21442b;
+    box-shadow: 0 0 15px #326844;
+}
+
+.reveal {
+    animation: gift 0.8s ease-out;
+}
+
+@keyframes gift {
+    0% {
+        transform: scale(0.8);
+        filter: brightness(3);
+    }
+    65% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+section {
+    border: 1px solid #42634d;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+#status {
+    min-height: 35px;
+    color: #e5ca83;
+}
+
+img, video {
+    max-width: 100%;
+    max-height: 520px;
+    display: block;
+    margin: 12px auto;
+}
+
+label {
+    display: block;
+    margin: 10px 0;
+}
+
+fieldset {
+    border: 1px solid #42634d;
+    margin: 12px 0;
+}
+
+textarea {
+    min-height: 75px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.danger {
+    color: #ff8585 !important;
+}
+
+.win {
+    color: #a6f6b9;
+    font-size: 25px;
+    text-align: center;
 }
 
 footer {
-  text-align:center;
-  padding:25px;
-  font-size:11px;
-  color:#799482;
+    margin-top: 30px;
+    color: #71927c;
+    font-size: 12px;
 }
 </style>
 </head>
 
 <body>
-
-<header>
-  <div class="logo">LUTHORCORP</div>
-  <div class="sous">SYSTÈME CENTRAL DE SURVEILLANCE</div>
-  <div class="sous danger">ACCÈS NON AUTORISÉ DÉTECTÉ</div>
-</header>
-
 <main>
 
-<section class="panel">
-  <div class="center small">
-    TEMPS RESTANT AVANT VERROUILLAGE
-  </div>
-  <div id="timer" class="timer">45:00</div>
-  <p id="status" class="center danger">
-    Votre connexion a été détectée.
-    Le protocole de sécurité est activé.
-  </p>
-</section>
-
-<section id="accueil" class="panel">
-  <h1>TERMINAL D'ACCÈS</h1>
-
-  <p>
-    Système de recherche dans les archives
-    confidentielles de LuthorCorp.
-  </p>
-
-  <p class="small">
-    Saisissez une référence d'archive pour
-    consulter les données correspondantes.
-  </p>
-
-  <div style="height:65px"></div>
-
-  <label for="recherche">RÉFÉRENCE OU CODE D'ACCÈS</label>
-
-  <div class="entry">
-    <input id="recherche"
-           autocomplete="off"
-           placeholder="Saisir un code...">
-    <button onclick="rechercher()">OK</button>
-  </div>
-
-  <div id="message" role="status"></div>
-
-  <p class="small danger">
-    ATTENTION : toute tentative d'accès incorrecte
-    entraîne une pénalité de sécurité de 60 secondes.
-  </p>
-</section>
-
-<section id="archive" class="panel hidden">
-  <button class="back" onclick="retour()">← RETOUR</button>
-  <h1 id="archiveTitre"></h1>
-  <p id="archiveDescription"></p>
-  <div id="archiveContenu"></div>
-</section>
-
-<section id="dossiers" class="panel hidden">
-  <button class="back" onclick="retour()">← RETOUR</button>
-  <h1>DOSSIER 700 — ARCHIVES CONFIDENTIELLES</h1>
-  <p>Répertoire des documents classifiés.</p>
-  <div id="listeDossiers"></div>
-</section>
-
-<section id="administration" class="panel hidden">
-  <button class="back" onclick="retour()">← RETOUR</button>
-
-  <h1>ADMINISTRATION — ACCÈS 1014</h1>
-  <p class="small">Configuration réservée à l'organisatrice.</p>
-
-  <div class="panel">
-    <h2>Contrôle du compte à rebours</h2>
-
-    <div class="grid">
-      <button onclick="ajouterTemps(5)">+ 5 minutes</button>
-      <button onclick="ajouterTemps(10)">+ 10 minutes</button>
-      <button onclick="ajouterTemps(15)">+ 15 minutes</button>
-      <button onclick="reinitialiser()">
-        Réinitialiser à 45 minutes
-      </button>
+<header>
+    <div>
+        <h1>LUTHORCORP</h1>
+        <small>SECURITY DATABASE // 2004</small>
     </div>
+    <div id="clock">45:00</div>
+</header>
 
-    <p class="small">
-      Le chronomètre est mémorisé sur cet appareil.
-      La réinitialisation demande confirmation.
-    </p>
-  </div>
+<form id="search">
+    <input id="query"
+           autocomplete="off"
+           placeholder="Mot secret, caméra ou phrase finale"
+           aria-label="Recherche">
+    <button>OK</button>
+</form>
 
-  <div class="panel">
-    <h2>Modifier les archives</h2>
+<div id="status" role="status"></div>
 
-    <label>Choisir une archive</label>
-    <select id="editArchive" onchange="chargerEdition()">
-      <option value="3004">3004 — Laboratoire</option>
-      <option value="467">467 — Bureau du coach</option>
-      <option value="109">109 — Appartement</option>
-    </select>
+<h2>TABLEAU D'ENQUÊTE <small id="count"></small></h2>
 
-    <label>Titre</label>
-    <input id="editTitre">
+<div class="grid" id="tiles"></div>
 
-    <label>Description</label>
-    <textarea id="editDescription"></textarea>
+<section id="camera" hidden></section>
 
-    <label>Adresse de la vidéo (MP4)</label>
-    <input id="editVideo" placeholder="https://...">
+<section id="victory" hidden class="win"></section>
 
-    <label>Adresses des photographies (une par ligne)</label>
-    <textarea id="editPhotos"></textarea>
-
-    <label>Texte complémentaire</label>
-    <textarea id="editTexte"></textarea>
-
-    <button onclick="sauverArchive()">
-      ENREGISTRER L'ARCHIVE
-    </button>
-  </div>
-
-  <div class="panel">
-    <h2>Documents du dossier 700</h2>
-
-    <p class="small">
-      Chaque document possède son propre mot mystère.
-    </p>
-
-    <label>Choisir un document</label>
-    <select id="editDocument"
-            onchange="chargerDocument()"></select>
-
-    <label>Nom du document</label>
-    <input id="docTitre">
-
-    <label>Mot mystère</label>
-    <input id="docCode">
-
-    <label>Contenu du document</label>
-    <textarea id="docTexte" rows="8"></textarea>
-
-    <label>Adresse d'une image ou photographie</label>
-    <input id="docImage">
-
-    <button onclick="sauverDocument()">
-      ENREGISTRER LE DOCUMENT
-    </button>
-
-    <button onclick="nouveauDocument()">
-      + NOUVEAU DOCUMENT
-    </button>
-
-    <button onclick="supprimerDocument()">
-      SUPPRIMER CE DOCUMENT
-    </button>
-  </div>
-
-  <div class="panel">
-    <h2>Publication</h2>
+<section id="admin" hidden>
+    <h2>MODE ÉDITION</h2>
 
     <p>
-      Les modifications sont conservées dans ce navigateur.
-      Pour les publier sur GitHub, exporte un nouveau fichier HTML.
+        Modifiez les informations de l'enquête.
+        Exportez ensuite le fichier HTML pour publier
+        vos modifications sur GitHub.
     </p>
 
-    <button onclick="exporterHTML()">
-      EXPORTER LE SITE HTML
-    </button>
+    <div id="edit"></div>
 
-    <button onclick="exporterJSON()">
-      SAUVEGARDE JSON
-    </button>
-
-    <label>Importer une sauvegarde JSON</label>
-    <input type="file"
-           accept=".json,application/json"
-           onchange="importerJSON(event)">
-  </div>
+    <button id="save">Enregistrer</button>
+    <button id="reset">Nouvelle partie — 45 min</button>
+    <button id="export">Exporter index.html</button>
+    <button id="close">Fermer</button>
 </section>
 
-<section id="verrouillage" class="panel hidden center">
-  <h1 class="danger">CONNEXION BLOQUÉE</h1>
-
-  <p>Le délai de sécurité est expiré.</p>
-  <p>Tous les accès aux archives ont été suspendus.</p>
-
-  <p class="small">
-    TERMINAL VERROUILLÉ — LUTHORCORP
-  </p>
-
-  <label>ACCÈS DE MAINTENANCE</label>
-
-  <div class="entry">
-    <input id="maintenance" placeholder="Code">
-    <button onclick="maintenance()">OK</button>
-  </div>
-</section>
+<footer>
+    ACCÈS CONFIDENTIEL • LUTHORCORP SECURITY
+</footer>
 
 </main>
 
-<footer>
-  LUTHORCORP © 2004 — DONNÉES CONFIDENTIELLES
-</footer>
-
-<script id="donneesPubliees" type="application/json">
+<script id="defaults" type="application/json">
 {
-  "archives": {
-    "3004": {
-      "titre": "CAMÉRA 3004 — LABORATOIRE LUTHORCORP",
-      "description": "Archives de vidéosurveillance du laboratoire.",
-      "video": "",
-      "photos": [],
-      "texte": "Aucun enregistrement chargé."
-    },
-    "467": {
-      "titre": "CAMÉRA 467 — BUREAU DU COACH",
-      "description": "Archives de vidéosurveillance du lycée.",
-      "video": "",
-      "photos": [],
-      "texte": "Aucun enregistrement chargé."
-    },
-    "109": {
-      "titre": "ARCHIVE 109 — APPARTEMENT DE LANA ET JASON",
-      "description": "Documents et enregistrements associés à l'appartement.",
-      "video": "",
-      "photos": [],
-      "texte": "Aucun enregistrement chargé."
+    "clues": [
+        ["QUI ?", "MAISON", "Jason"],
+        ["QUAND ?", "MINUIT", "Cette nuit"],
+        ["POURQUOI ?", "ACCIDENT", "Une contamination accidentelle"],
+        ["QUE LUI EST-IL ARRIVÉ ?", "NUIT", "Est devenu"],
+        ["EN QUOI ?", "FOOTBALL", "Un monstre"],
+        ["QUELLE SUBSTANCE ?", "EXPÉRIENCE", "Le sérum"],
+        ["POUR FAIRE QUOI ?", "GUÉRISON", "Lutter contre le cancer"],
+        ["PAR QUI ?", "ENTREPRISE", "LuthorCorp"]
+    ],
+
+    "phrase": "Jason est devenu un monstre à cause du sérum contre le cancer de LuthorCorp",
+
+    "message": "MISSION ACCOMPLIE — Antidote débloqué ! Retrouvez le coffre dans le garage.",
+
+    "cameras": {
+        "109": {
+            "title": "Appartement de Jason",
+            "video": "",
+            "photos": "",
+            "text": "Jason quitte son appartement vers 2 h du matin."
+        },
+
+        "3004": {
+            "title": "Laboratoire",
+            "video": "",
+            "photos": "",
+            "text": "Jason est aperçu au laboratoire vers 3 h du matin."
+        },
+
+        "467": {
+            "title": "Bureau du coach",
+            "video": "",
+            "photos": "",
+            "text": "Une créature a saccagé le bureau."
+        }
     }
-  },
-  "documents": [
-    {
-      "titre": "Rapport scientifique",
-      "code": "serum",
-      "texte": "Document confidentiel à compléter.",
-      "image": ""
-    }
-  ]
 }
 </script>
 
 <script>
-"use strict";
-
-const CLE_DONNEES = "luthorcorp_donnees_v1";
-const CLE_FIN = "luthorcorp_fin_v1";
-
-const ADMIN = "1014";
-const BONUS = "12";
 
 const $ = id => document.getElementById(id);
 
-let donnees;
+const CK = "lc_new_config_v1";
+const SK = "lc_new_game_v1";
 
-try {
-  donnees = JSON.parse(
-    localStorage.getItem(CLE_DONNEES) ||
-    document.getElementById("donneesPubliees").textContent
-  );
-} catch(e) {
-  alert("Erreur de chargement des données.");
-}
-
-let fin = Number(localStorage.getItem(CLE_FIN));
-
-if (!fin || !Number.isFinite(fin)) {
-  fin = Date.now() + 45 * 60 * 1000;
-  localStorage.setItem(CLE_FIN, String(fin));
-}
-
-function tempsRestant() {
-  return Math.max(0, Math.ceil((fin-Date.now())/1000));
-}
-
-function afficherTemps() {
-  const secondes = tempsRestant();
-  const m = Math.floor(secondes/60);
-  const s = secondes%60;
-
-  $("timer").textContent =
-    String(m).padStart(2,"0")+":"+
-    String(s).padStart(2,"0");
-
-  $("timer").style.color =
-    secondes<=300 ? "#ff7777" : "#8ae6ad";
-
-  if (secondes===0) {
-    $("status").textContent =
-      "PROTOCOLE TERMINÉ — CONNEXION SUSPENDUE";
-
-    if (!$("administration").classList.contains("hidden")) {
-      return;
+function read(k, d) {
+    try {
+        return JSON.parse(localStorage.getItem(k)) || d;
+    } catch {
+        return d;
     }
-
-    afficherSection("verrouillage");
-  } else {
-    $("status").textContent =
-      "Votre connexion a été détectée. Le protocole de sécurité est activé.";
-
-    if (!$("verrouillage").classList.contains("hidden")) {
-      afficherSection("accueil");
-    }
-  }
 }
 
-function afficherSection(id) {
-  ["accueil","archive","dossiers","administration","verrouillage"]
-    .forEach(n => $(n).classList.add("hidden"));
+let cfg = read(
+    CK,
+    JSON.parse($("defaults").textContent)
+);
 
-  $(id).classList.remove("hidden");
-}
-
-function retour() {
-  afficherSection(
-    tempsRestant()>0 ? "accueil" : "verrouillage"
-  );
-}
-
-function normaliser(s) {
-  return String(s).trim().toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"");
-}
-
-function rechercher() {
-  const code = normaliser($("recherche").value);
-
-  $("recherche").value="";
-  $("message").textContent="";
-
-  // CODE ADMINISTRATRICE : 1014
-  if (code===ADMIN) {
-    ouvrirAdmin();
-    return;
-  }
-
-  // CODE BONUS : 12 = + 10 MINUTES
-  if (code===BONUS) {
-    ajouterTemps(10);
-
-    $("message").textContent =
-      "ERREUR DU SYSTÈME DE SÉCURITÉ — VERROUILLAGE RETARDÉ DE 10 MINUTES";
-
-    $("message").className="";
-    return;
-  }
-
-  if (tempsRestant()<=0) {
-    afficherSection("verrouillage");
-    return;
-  }
-
-  if (donnees.archives[code]) {
-    ouvrirArchive(code);
-    return;
-  }
-
-  if (code==="700") {
-    ouvrirDossiers();
-    return;
-  }
-
-  // CODE INCORRECT : - 1 MINUTE
-  fin -= 60000;
-  localStorage.setItem(CLE_FIN,String(fin));
-
-  $("message").textContent =
-    "CODE INCORRECT — PÉNALITÉ : 1 MINUTE";
-
-  $("message").className="danger";
-  afficherTemps();
-}
-
-$("recherche").addEventListener("keydown",e=>{
-  if(e.key==="Enter") rechercher();
+let game = read(SK, {
+    end: Date.now() + 2700000,
+    found: [],
+    won: false,
+    left: 0
 });
 
-function ajouterTexte(parent,texte,classe="") {
-  const p=document.createElement("p");
-  p.textContent=texte;
-  if(classe) p.className=classe;
-  parent.appendChild(p);
+function persist() {
+    localStorage.setItem(SK, JSON.stringify(game));
 }
 
-function ajouterImage(parent,url) {
-  if(!url) return;
+persist();
 
-  const img=document.createElement("img");
-  img.src=url;
-  img.className="media";
-  img.alt="Photographie d'archive";
+const norm = s => s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
 
-  parent.appendChild(img);
+
+// CHRONOMÈTRE
+
+function remaining() {
+    return game.won
+        ? game.left
+        : Math.max(0, game.end - Date.now());
 }
 
-function ajouterVideo(parent,url) {
-  if(!url) return;
+function tick() {
 
-  const v=document.createElement("video");
-  v.controls=true;
-  v.className="media";
-  v.src=url;
+    let s = Math.ceil(remaining() / 1000);
 
-  parent.appendChild(v);
-}
+    $("clock").textContent =
+        String(Math.floor(s / 60)).padStart(2, "0")
+        + ":" +
+        String(s % 60).padStart(2, "0");
 
-function ouvrirArchive(code) {
-  if(tempsRestant()<=0) return;
+    $("clock").classList.toggle("danger", s < 60);
 
-  const a=donnees.archives[code];
-
-  $("archiveTitre").textContent=a.titre;
-  $("archiveDescription").textContent=a.description;
-
-  const contenu=$("archiveContenu");
-  contenu.replaceChildren();
-
-  ajouterVideo(contenu,a.video);
-
-  (a.photos||[]).forEach(url=>{
-    ajouterImage(contenu,url);
-  });
-
-  ajouterTexte(contenu,a.texte||"");
-
-  afficherSection("archive");
-}
-
-function ouvrirDossiers() {
-  if(tempsRestant()<=0) return;
-
-  const zone=$("listeDossiers");
-  zone.replaceChildren();
-
-  donnees.documents.forEach((doc,index)=>{
-    const bloc=document.createElement("div");
-    bloc.className="doc";
-
-    const titre=document.createElement("h2");
-    titre.textContent="🔒 "+doc.titre;
-    bloc.appendChild(titre);
-
-    const input=document.createElement("input");
-    input.placeholder="Mot mystère";
-    input.autocomplete="off";
-    bloc.appendChild(input);
-
-    const bouton=document.createElement("button");
-    bouton.textContent="DÉVERROUILLER";
-    bloc.appendChild(bouton);
-
-    const resultat=document.createElement("div");
-    bloc.appendChild(resultat);
-
-    function essayer() {
-      if(tempsRestant()<=0) return;
-
-      if(normaliser(input.value)===normaliser(doc.code)) {
-        resultat.replaceChildren();
-
-        ajouterTexte(resultat,doc.texte);
-        ajouterImage(resultat,doc.image);
-
-        input.disabled=true;
-        bouton.disabled=true;
-        titre.textContent="🔓 "+doc.titre;
-      } else {
-        fin-=60000;
-        localStorage.setItem(CLE_FIN,String(fin));
-
-        resultat.replaceChildren();
-
-        ajouterTexte(
-          resultat,
-          "MOT INCORRECT — 1 MINUTE RETIRÉE",
-          "danger"
-        );
-
-        afficherTemps();
-      }
+    if (!s && !game.won) {
+        $("status").textContent =
+            "TEMPS ÉCOULÉ — ACCÈS VERROUILLÉ";
     }
+}
 
-    bouton.onclick=essayer;
+setInterval(tick, 250);
 
-    input.addEventListener("keydown",e=>{
-      if(e.key==="Enter") essayer();
+
+// TABLEAU D'ENQUÊTE
+
+function render(newIndex = -1) {
+
+    $("tiles").replaceChildren();
+
+    cfg.clues.forEach((a, i) => {
+
+        let t = document.createElement("div");
+
+        let open = game.found.includes(i);
+
+        t.className =
+            "tile" +
+            (open ? " open" : "") +
+            (i === newIndex ? " reveal" : "");
+
+        let b = document.createElement("b");
+        let s = document.createElement("span");
+
+        b.textContent = a[0];
+
+        s.textContent = open ? a[2] : "🔒";
+
+        t.append(b, s);
+
+        $("tiles").append(t);
+
     });
 
-    zone.appendChild(bloc);
-  });
+    $("count").textContent =
+        game.found.length + "/" + cfg.clues.length;
 
-  afficherSection("dossiers");
+    $("victory").hidden = !game.won;
+
+    $("victory").textContent =
+        game.won ? cfg.message : "";
+
+    tick();
 }
 
-function maintenance() {
-  const code = $("maintenance").value.trim();
-  $("maintenance").value="";
-
-  if (code===ADMIN) {
-    ouvrirAdmin();
-    return;
-  }
-
-  if (code===BONUS) {
-    ajouterTemps(10);
-    afficherSection("accueil");
-    return;
-  }
+function say(s) {
+    $("status").textContent = s;
 }
 
-function ouvrirAdmin() {
-  chargerEdition();
-  remplirListeDocuments();
-  afficherSection("administration");
-}
 
-function ajouterTemps(minutes) {
-  fin=Math.max(fin,Date.now())+minutes*60000;
+// CAMÉRAS DE SURVEILLANCE
 
-  localStorage.setItem(CLE_FIN,String(fin));
-  afficherTemps();
+function camera(k) {
 
-  alert(
-    "ERREUR DU SYSTÈME DE SÉCURITÉ\n" +
-    "Verrouillage retardé de " + minutes + " minutes."
-  );
-}
+    let a = cfg.cameras[k];
 
-function reinitialiser() {
-  if(!confirm(
-    "Réinitialiser le compte à rebours à 45 minutes ?"
-  )) return;
+    let p = $("camera");
 
-  fin=Date.now()+45*60000;
+    p.replaceChildren();
 
-  localStorage.setItem(CLE_FIN,String(fin));
-  afficherTemps();
+    p.hidden = false;
 
-  alert("Compte à rebours réinitialisé.");
-}
+    let h = document.createElement("h2");
 
-function chargerEdition() {
-  const a=donnees.archives[$("editArchive").value];
+    h.textContent = "CAM " + k + " — " + a.title;
 
-  $("editTitre").value=a.titre||"";
-  $("editDescription").value=a.description||"";
-  $("editVideo").value=a.video||"";
-  $("editPhotos").value=(a.photos||[]).join("\n");
-  $("editTexte").value=a.texte||"";
-}
+    p.append(h);
 
-function sauverArchive() {
-  const code=$("editArchive").value;
+    if (a.video) {
 
-  donnees.archives[code]={
-    titre:$("editTitre").value,
-    description:$("editDescription").value,
-    video:$("editVideo").value.trim(),
-    photos:$("editPhotos").value.split("\n")
-      .map(s=>s.trim()).filter(Boolean),
-    texte:$("editTexte").value
-  };
+        let v = document.createElement("video");
 
-  sauvegarder();
-  alert("Archive enregistrée.");
-}
+        v.src = a.video;
 
-function remplirListeDocuments(selection=0) {
-  const select=$("editDocument");
-  select.replaceChildren();
+        v.controls = true;
 
-  donnees.documents.forEach((doc,i)=>{
-    const option=document.createElement("option");
-    option.value=i;
-    option.textContent=doc.titre;
-    select.appendChild(option);
-  });
-
-  if(donnees.documents.length) {
-    select.value=Math.min(
-      selection,
-      donnees.documents.length-1
-    );
-    chargerDocument();
-  } else {
-    ["docTitre","docCode","docTexte","docImage"]
-      .forEach(id=>$(id).value="");
-  }
-}
-
-function chargerDocument() {
-  const d=donnees.documents[
-    Number($("editDocument").value)
-  ];
-
-  if(!d) return;
-
-  $("docTitre").value=d.titre||"";
-  $("docCode").value=d.code||"";
-  $("docTexte").value=d.texte||"";
-  $("docImage").value=d.image||"";
-}
-
-function sauverDocument() {
-  const i=Number($("editDocument").value);
-
-  if(!donnees.documents[i]) return;
-
-  donnees.documents[i]={
-    titre:$("docTitre").value,
-    code:$("docCode").value,
-    texte:$("docTexte").value,
-    image:$("docImage").value.trim()
-  };
-
-  sauvegarder();
-  remplirListeDocuments(i);
-
-  alert("Document enregistré.");
-}
-
-function nouveauDocument() {
-  donnees.documents.push({
-    titre:"Nouveau document",
-    code:"nouveau",
-    texte:"",
-    image:""
-  });
-
-  sauvegarder();
-  remplirListeDocuments(donnees.documents.length-1);
-}
-
-function supprimerDocument() {
-  const i=Number($("editDocument").value);
-
-  if(!donnees.documents[i]) return;
-  if(!confirm("Supprimer ce document ?")) return;
-
-  donnees.documents.splice(i,1);
-
-  sauvegarder();
-  remplirListeDocuments();
-}
-
-function sauvegarder() {
-  localStorage.setItem(
-    CLE_DONNEES,
-    JSON.stringify(donnees)
-  );
-}
-
-function telecharger(nom,contenu,type) {
-  const blob=new Blob([contenu],{type});
-  const url=URL.createObjectURL(blob);
-
-  const lien=document.createElement("a");
-  lien.href=url;
-  lien.download=nom;
-
-  document.body.appendChild(lien);
-  lien.click();
-  lien.remove();
-
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-function exporterJSON() {
-  telecharger(
-    "luthorcorp-sauvegarde.json",
-    JSON.stringify(donnees,null,2),
-    "application/json"
-  );
-}
-
-function importerJSON(event) {
-  const fichier=event.target.files[0];
-  if(!fichier) return;
-
-  const lecteur=new FileReader();
-
-  lecteur.onload=()=>{
-    try {
-      const objet=JSON.parse(lecteur.result);
-
-      if(
-        !objet.archives ||
-        !Array.isArray(objet.documents)
-      ) {
-        throw new Error("Format invalide");
-      }
-
-      donnees=objet;
-      sauvegarder();
-
-      chargerEdition();
-      remplirListeDocuments();
-
-      alert("Sauvegarde importée.");
-    } catch(e) {
-      alert("Impossible d'importer ce fichier.");
+        p.append(v);
     }
-  };
 
-  lecteur.readAsText(fichier);
-  event.target.value="";
+    a.photos
+        .split("\n")
+        .map(s => s.trim())
+        .filter(Boolean)
+        .forEach(s => {
+
+            let im = document.createElement("img");
+
+            im.src = s;
+
+            im.alt = "Archive CAM " + k;
+
+            p.append(im);
+        });
+
+    let t = document.createElement("p");
+
+    t.textContent = a.text;
+
+    p.append(t);
+
+    let b = document.createElement("button");
+
+    b.textContent = "Fermer la caméra";
+
+    b.onclick = () => p.hidden = true;
+
+    p.append(b);
+
+    p.scrollIntoView({ behavior: "smooth" });
 }
 
-function exporterHTML() {
-  const copie=document.documentElement.cloneNode(true);
-  const script=copie.querySelector("#donneesPubliees");
 
-  script.textContent=JSON.stringify(donnees,null,2)
-    .replace(/</g,"\\u003c");
+// BARRE DE RECHERCHE
 
-  const html="<!DOCTYPE html>\n"+copie.outerHTML;
+$("search").onsubmit = e => {
 
-  telecharger(
-    "index.html",
-    html,
-    "text/html;charset=utf-8"
-  );
+    e.preventDefault();
+
+    let k = norm($("query").value);
+
+    $("query").value = "";
+
+    if (!k) return;
+
+
+    // MODE ÉDITION
+
+    if (k === "1014") {
+        edit();
+        return;
+    }
+
+
+    // BONUS DE 10 MINUTES
+
+    if (k === "12") {
+
+        if (!game.won) {
+
+            game.end =
+                Math.max(Date.now(), game.end) + 600000;
+
+            persist();
+
+            tick();
+
+            say("BONUS : +10 MINUTES");
+        }
+
+        return;
+    }
+
+
+    // VERROUILLAGE
+
+    if (game.won || remaining() <= 0) return;
+
+
+    // PHRASE FINALE
+
+    if (k === norm(cfg.phrase)) {
+
+        if (game.found.length !== cfg.clues.length) {
+
+            say(
+                "Phrase correcte, mais toutes les cases doivent être révélées."
+            );
+
+            return;
+        }
+
+        game.left = remaining();
+
+        game.won = true;
+
+        persist();
+
+        render();
+
+        say("ACCÈS AUTORISÉ — ANTIDOTE DÉBLOQUÉ");
+
+        return;
+    }
+
+
+    // ACCÈS AUX CAMÉRAS
+
+    if (Object.hasOwn(cfg.cameras, k)) {
+
+        camera(k);
+
+        say("ARCHIVE OUVERTE");
+
+        return;
+    }
+
+
+    // RÉVÉLATION DES MOTS SECRETS
+
+    let i = cfg.clues.findIndex(
+        a => norm(a[1]) === k
+    );
+
+    if (i >= 0) {
+
+        if (!game.found.includes(i)) {
+
+            game.found.push(i);
+
+            persist();
+
+            render(i);
+
+            say("INFORMATION DÉCLASSIFIÉE");
+
+        } else {
+
+            say("INFORMATION DÉJÀ DÉCLASSIFIÉE");
+        }
+
+        return;
+    }
+
+
+    // MAUVAISE RÉPONSE
+
+    game.end -= 60000;
+
+    persist();
+
+    tick();
+
+    say("MOT INCORRECT — 1 MINUTE PERDUE");
+};
+
+
+// MODE ÉDITION
+
+function field(parent, label, value, multi = false) {
+
+    let l = document.createElement("label");
+
+    l.textContent = label;
+
+    let i = document.createElement(
+        multi ? "textarea" : "input"
+    );
+
+    i.value = value;
+
+    l.append(i);
+
+    parent.append(l);
+
+    return i;
 }
 
-setInterval(afficherTemps,1000);
-afficherTemps();
+let refs;
+
+function edit() {
+
+    let p = $("edit");
+
+    p.replaceChildren();
+
+    refs = {
+        clues: [],
+        cameras: {}
+    };
+
+    cfg.clues.forEach(a => {
+
+        let f = document.createElement("fieldset");
+
+        p.append(f);
+
+        refs.clues.push(
+
+            a.map((v, i) => field(
+                f,
+                ["Question", "Mot secret", "Réponse"][i],
+                v
+            ))
+
+        );
+    });
+
+    refs.phrase = field(
+        p,
+        "Phrase finale",
+        cfg.phrase,
+        true
+    );
+
+    refs.message = field(
+        p,
+        "Message de victoire",
+        cfg.message,
+        true
+    );
+
+    Object.entries(cfg.cameras).forEach(([k, a]) => {
+
+        let f = document.createElement("fieldset");
+
+        let l = document.createElement("legend");
+
+        l.textContent = "CAM " + k;
+
+        f.append(l);
+
+        p.append(f);
+
+        refs.cameras[k] = {};
+
+        Object.entries(a).forEach(([key, v]) => {
+
+            refs.cameras[k][key] = field(
+
+                f,
+
+                ({
+                    title: "Titre",
+                    video: "Lien vidéo MP4",
+                    photos: "Liens photos (un par ligne)",
+                    text: "Description"
+                })[key],
+
+                v,
+
+                key === "photos" || key === "text"
+            );
+        });
+    });
+
+    $("admin").hidden = false;
+
+    $("admin").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+// ENREGISTRER LES MODIFICATIONS
+
+function save() {
+
+    let clues = refs.clues.map(
+        a => a.map(i => i.value.trim())
+    );
+
+    let keys = clues.map(a => norm(a[1]));
+
+    let reserved = [
+        "12", "1014", "109", "3004", "467"
+    ];
+
+    if (
+        clues.some(a => a.some(v => !v)) ||
+        keys.some(k => !k || reserved.includes(k)) ||
+        new Set(keys).size !== keys.length ||
+        !norm(refs.phrase.value) ||
+        keys.includes(norm(refs.phrase.value)) ||
+        reserved.includes(norm(refs.phrase.value))
+    ) {
+
+        alert(
+            "Vérifie les champs : les mots secrets doivent être différents."
+        );
+
+        return false;
+    }
+
+    cfg = {
+
+        clues,
+
+        phrase: refs.phrase.value,
+
+        message: refs.message.value,
+
+        cameras: Object.fromEntries(
+
+            Object.entries(refs.cameras).map(([k, a]) => [
+
+                k,
+
+                Object.fromEntries(
+                    Object.entries(a).map(([key, i]) => [
+                        key,
+                        i.value
+                    ])
+                )
+            ])
+        )
+    };
+
+    localStorage.setItem(CK, JSON.stringify(cfg));
+
+    render();
+
+    say("MODIFICATIONS ENREGISTRÉES");
+
+    return true;
+}
+
+$("save").onclick = save;
+
+
+// RÉINITIALISER LA PARTIE
+
+$("reset").onclick = () => {
+
+    if (confirm(
+        "Recommencer la partie ? Les réglages seront conservés."
+    )) {
+
+        game = {
+            end: Date.now() + 2700000,
+            found: [],
+            won: false,
+            left: 0
+        };
+
+        persist();
+
+        $("camera").hidden = true;
+
+        $("admin").hidden = true;
+
+        render();
+
+        say("NOUVELLE PARTIE — 45 MINUTES");
+    }
+};
+
+
+// FERMER LE MODE ÉDITION
+
+$("close").onclick = () => {
+
+    $("admin").hidden = true;
+};
+
+
+// EXPORTER LE SITE MODIFIÉ
+
+$("export").onclick = () => {
+
+    if (!save()) return;
+
+    let root = document.documentElement.cloneNode(true);
+
+    root.querySelector("#defaults").textContent =
+        JSON.stringify(cfg).replace(/</g, "\\u003c");
+
+    for (let id of [
+        "edit",
+        "tiles",
+        "camera",
+        "victory",
+        "status"
+    ]) {
+
+        root.querySelector("#" + id).replaceChildren();
+    }
+
+    for (let id of [
+        "admin",
+        "camera",
+        "victory"
+    ]) {
+
+        root.querySelector("#" + id).hidden = true;
+    }
+
+    root.querySelector("#query").removeAttribute("value");
+
+    let a = document.createElement("a");
+
+    a.href = URL.createObjectURL(
+
+        new Blob(
+            ["<!DOCTYPE html>" + root.outerHTML],
+            { type: "text/html" }
+        )
+    );
+
+    a.download = "index.html";
+
+    a.click();
+
+    setTimeout(
+        () => URL.revokeObjectURL(a.href),
+        1000
+    );
+};
+
+render();
 
 </script>
+
 </body>
 </html>
